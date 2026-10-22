@@ -1,10 +1,5 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Loader2, MailPlus, Shuffle, AtSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
@@ -12,8 +7,8 @@ import {
   validateEmailLength,
   validateUsername,
   DOMAIN_GONE,
-  type Domain,
 } from '@/lib/mailtm'
+import type { Domain } from '@/lib/mailtm'
 
 export type CreateRequest = { username: string; domain: string } | undefined
 
