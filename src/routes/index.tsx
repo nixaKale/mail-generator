@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 import {
   ArrowLeft,
   Check,
@@ -15,14 +15,15 @@ import {
   Trash2,
   X,
   AlertTriangle,
-} from "lucide-react";
+} from 'lucide-react'
 
-import { useTempInbox, POLL_MS } from "@/hooks/useTempInbox";
-import { TypewriterHeadline } from "@/components/TypewriterHeadline";
-import { MessageBody } from "@/components/MessageBody";
-import { AddressCreator, type CreateRequest } from "@/components/AddressCreator";
-import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
+import { useTempInbox, POLL_MS } from '@/hooks/useTempInbox'
+import { TypewriterHeadline } from '@/components/TypewriterHeadline'
+import { MessageBody } from '@/components/MessageBody'
+import { AddressCreator } from '@/components/AddressCreator'
+import type { CreateRequest } from '@/components/AddressCreator'
+import { Button } from '@/components/ui/button'
+import { Switch } from '@/components/ui/switch'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -32,65 +33,68 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+} from '@/components/ui/alert-dialog'
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: "TempInbox — Disposable email, instantly" },
+      { title: 'TempInbox — Disposable email, instantly' },
       {
-        name: "description",
+        name: 'description',
         content:
-          "Generate a real temporary email address and read incoming messages right in your browser.",
+          'Generate a real temporary email address and read incoming messages right in your browser.',
       },
-      { property: "og:title", content: "TempInbox — Disposable email, instantly" },
       {
-        property: "og:description",
-        content:
-          "Generate a real temporary email address and read incoming messages right in your browser.",
+        property: 'og:title',
+        content: 'TempInbox — Disposable email, instantly',
       },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: 'og:description',
+        content:
+          'Generate a real temporary email address and read incoming messages right in your browser.',
+      },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary_large_image' },
     ],
   }),
   component: Index,
-});
+})
 
 const fmt = (d: string) =>
   new Date(d).toLocaleString(undefined, {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 
 function Index() {
-  const t = useTempInbox();
-  const [confirm, setConfirm] = useState(false);
-  const [deactivateConfirm, setDeactivateConfirm] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const t = useTempInbox()
+  const [confirm, setConfirm] = useState(false)
+  const [deactivateConfirm, setDeactivateConfirm] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const onCopy = async () => {
-    await t.copy();
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
-  const [showCreator, setShowCreator] = useState(false);
-  const [pending, setPending] = useState<CreateRequest>(undefined);
-  const [createErr, setCreateErr] = useState<string | null>(null);
+    await t.copy()
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+  const [showCreator, setShowCreator] = useState(false)
+  const [pending, setPending] = useState<CreateRequest>(undefined)
+  const [createErr, setCreateErr] = useState<string | null>(null)
   const create = async (req: CreateRequest) => {
-    setCreateErr(null);
-    const err = await t.generate(req);
-    if (err) setCreateErr(err);
-    else setShowCreator(false);
-  };
+    setCreateErr(null)
+    const err = await t.generate(req)
+    if (err) setCreateErr(err)
+    else setShowCreator(false)
+  }
   const onCreate = (req: CreateRequest) => {
     if (t.session) {
-      setPending(req);
-      setConfirm(true);
-    } else create(req);
-  };
-  const unread = t.messages.filter((m) => !m.seen).length;
+      setPending(req)
+      setConfirm(true)
+    } else create(req)
+  }
+  const unread = t.messages.filter((m) => !m.seen).length
 
   return (
     <div className="flex min-h-screen flex-col bg-background bg-grid">
@@ -101,15 +105,19 @@ function Index() {
               <Mail className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-display text-lg font-semibold leading-none">TempInbox</div>
-              <div className="mt-1 text-xs text-muted-foreground">Disposable email, no sign-up</div>
+              <div className="font-display text-lg font-semibold leading-none">
+                TempInbox
+              </div>
+              <div className="mt-1 text-xs text-muted-foreground">
+                Disposable email, no sign-up
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span
-              className={`h-2 w-2 rounded-full ${t.session ? "bg-success animate-pulse" : "bg-muted-foreground/50"}`}
+              className={`h-2 w-2 rounded-full ${t.session ? 'bg-success animate-pulse' : 'bg-muted-foreground/50'}`}
             />
-            {t.session ? "Inbox live" : "No address yet"}
+            {t.session ? 'Inbox live' : 'No address yet'}
           </div>
         </div>
       </header>
@@ -117,12 +125,13 @@ function Index() {
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 pb-12 sm:px-6">
         <section className="mx-auto max-w-3xl pb-4 pt-12 text-center sm:pt-20">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Free · No sign-up · Private
+            <ShieldCheck className="h-3.5 w-3.5 text-primary" /> Free · No
+            sign-up · Private
           </span>
           <TypewriterHeadline />
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Generate a free temporary email address instantly. Keep spam out of your real inbox — no
-            sign-up required.
+            Generate a free temporary email address instantly. Keep spam out of
+            your real inbox — no sign-up required.
           </p>
         </section>
 
@@ -158,20 +167,26 @@ function Index() {
                     onClick={t.refresh}
                     disabled={t.refreshing}
                   >
-                    <RefreshCw className={t.refreshing ? "animate-spin" : ""} /> Refresh
+                    <RefreshCw className={t.refreshing ? 'animate-spin' : ''} />{' '}
+                    Refresh
                   </Button>
                   <Button
                     size="lg"
                     variant="outline"
                     className="w-full sm:w-auto"
                     onClick={() => {
-                      setShowCreator((v) => !v);
-                      setCreateErr(null);
+                      setShowCreator((v) => !v)
+                      setCreateErr(null)
                     }}
                     disabled={t.creating}
                     aria-expanded={showCreator}
                   >
-                    {t.creating ? <Loader2 className="animate-spin" /> : <MailPlus />} New address
+                    {t.creating ? (
+                      <Loader2 className="animate-spin" />
+                    ) : (
+                      <MailPlus />
+                    )}{' '}
+                    New address
                   </Button>
                   <Button
                     size="lg"
@@ -194,18 +209,27 @@ function Index() {
                   Auto-check every {POLL_MS / 1000}s
                 </label>
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4" /> Kept only in this browser tab
+                  <ShieldCheck className="h-4 w-4" /> Kept only in this browser
+                  tab
                 </span>
               </div>
               {showCreator && (
                 <div className="mt-6 border-t border-border pt-6">
-                  <AddressCreator busy={t.creating} onCreate={onCreate} error={createErr} />
+                  <AddressCreator
+                    busy={t.creating}
+                    onCreate={onCreate}
+                    error={createErr}
+                  />
                 </div>
               )}
             </>
           ) : (
             <div className="mt-3">
-              <AddressCreator busy={t.creating} onCreate={onCreate} error={createErr} />
+              <AddressCreator
+                busy={t.creating}
+                onCreate={onCreate}
+                error={createErr}
+              />
             </div>
           )}
         </section>
@@ -214,7 +238,7 @@ function Index() {
         {t.session && (
           <section className="grid gap-6 lg:grid-cols-[380px_1fr]">
             <div
-              className={`rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? "hidden lg:block" : ""}`}
+              className={`rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? 'hidden lg:block' : ''}`}
             >
               <div className="flex items-center justify-between border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2">
@@ -236,7 +260,7 @@ function Index() {
                   disabled={t.refreshing}
                   aria-label="Refresh inbox"
                 >
-                  <RefreshCw className={t.refreshing ? "animate-spin" : ""} />
+                  <RefreshCw className={t.refreshing ? 'animate-spin' : ''} />
                 </Button>
               </div>
               {t.inboxError && t.loaded && (
@@ -248,7 +272,10 @@ function Index() {
                 {!t.loaded &&
                   !t.inboxError &&
                   [0, 1, 2].map((i) => (
-                    <li key={i} className="space-y-2 border-b border-border px-5 py-4">
+                    <li
+                      key={i}
+                      className="space-y-2 border-b border-border px-5 py-4"
+                    >
                       <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
                       <div className="h-3 w-2/3 animate-pulse rounded bg-muted" />
                     </li>
@@ -256,7 +283,12 @@ function Index() {
                 {!t.loaded && t.inboxError && (
                   <li className="px-5 py-10 text-center text-sm">
                     <p className="text-destructive">{t.inboxError}</p>
-                    <Button className="mt-3" size="sm" variant="outline" onClick={t.refresh}>
+                    <Button
+                      className="mt-3"
+                      size="sm"
+                      variant="outline"
+                      onClick={t.refresh}
+                    >
                       Try again
                     </Button>
                   </li>
@@ -277,11 +309,11 @@ function Index() {
                   <li key={m.id}>
                     <button
                       onClick={() => t.open(m.id)}
-                      className={`w-full border-b border-border px-5 py-4 text-left transition hover:bg-surface focus-visible:bg-surface focus-visible:outline-none ${t.selectedId === m.id ? "bg-surface shadow-[inset_3px_0_0_var(--primary)]" : ""}`}
+                      className={`w-full border-b border-border px-5 py-4 text-left transition hover:bg-surface focus-visible:bg-surface focus-visible:outline-none ${t.selectedId === m.id ? 'bg-surface shadow-[inset_3px_0_0_var(--primary)]' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`flex min-w-0 items-center gap-2 truncate text-sm ${m.seen ? "text-muted-foreground" : "font-semibold text-foreground"}`}
+                          className={`flex min-w-0 items-center gap-2 truncate text-sm ${m.seen ? 'text-muted-foreground' : 'font-semibold text-foreground'}`}
                         >
                           {!m.seen && (
                             <span
@@ -289,19 +321,27 @@ function Index() {
                               aria-label="Unread"
                             />
                           )}
-                          <span className="truncate">{m.from.name || m.from.address}</span>
+                          <span className="truncate">
+                            {m.from.name || m.from.address}
+                          </span>
                         </span>
                         <span className="shrink-0 text-xs text-muted-foreground">
                           {fmt(m.createdAt)}
                         </span>
                       </div>
                       <div
-                        className={`mt-1 flex items-center gap-1.5 truncate text-sm ${m.seen ? "text-foreground/80" : "text-foreground"}`}
+                        className={`mt-1 flex items-center gap-1.5 truncate text-sm ${m.seen ? 'text-foreground/80' : 'text-foreground'}`}
                       >
-                        {m.hasAttachments && <Paperclip className="h-3.5 w-3.5 shrink-0" />}
-                        <span className="truncate">{m.subject || "(no subject)"}</span>
+                        {m.hasAttachments && (
+                          <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                        )}
+                        <span className="truncate">
+                          {m.subject || '(no subject)'}
+                        </span>
                       </div>
-                      <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">{m.intro}</p>
+                      <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
+                        {m.intro}
+                      </p>
                     </button>
                   </li>
                 ))}
@@ -309,7 +349,7 @@ function Index() {
             </div>
 
             <div
-              className={`min-h-120 rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? "" : "hidden lg:block"}`}
+              className={`min-h-120 rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? '' : 'hidden lg:block'}`}
             >
               {!t.selectedId ? (
                 <div className="flex h-full min-h-120 flex-col items-center justify-center text-center text-muted-foreground">
@@ -329,19 +369,23 @@ function Index() {
                         <ArrowLeft /> Inbox
                       </Button>
                       <h3 className="font-display text-xl font-semibold wrap-break-word">
-                        {t.selectedSummary?.subject || "(no subject)"}
+                        {t.selectedSummary?.subject || '(no subject)'}
                       </h3>
                       {t.selectedSummary && (
                         <div className="mt-2 space-y-0.5 text-sm text-muted-foreground">
                           <p>
                             <span className="text-foreground">
-                              {t.selectedSummary.from.name || t.selectedSummary.from.address}
-                            </span>{" "}
+                              {t.selectedSummary.from.name ||
+                                t.selectedSummary.from.address}
+                            </span>{' '}
                             &lt;{t.selectedSummary.from.address}&gt;
                           </p>
                           <p>
-                            To {t.selectedSummary.to.map((x) => x.address).join(", ")} ·{" "}
-                            {fmt(t.selectedSummary.createdAt)}
+                            To{' '}
+                            {t.selectedSummary.to
+                              .map((x) => x.address)
+                              .join(', ')}{' '}
+                            · {fmt(t.selectedSummary.createdAt)}
                           </p>
                         </div>
                       )}
@@ -380,7 +424,10 @@ function Index() {
                         </Button>
                       </div>
                     ) : t.selected ? (
-                      <MessageBody html={t.selected.html?.join("")} text={t.selected.text} />
+                      <MessageBody
+                        html={t.selected.html?.join('')}
+                        text={t.selected.text}
+                      />
                     ) : null}
                   </div>
                 </div>
@@ -392,8 +439,9 @@ function Index() {
 
       <footer className="mt-auto border-t border-border/40 px-4 py-5">
         <p className="mx-auto max-w-3xl text-center text-xs font-medium leading-relaxed text-muted-foreground">
-          Addresses are provided by Mail.tm. Your login for this address stays in this browser tab
-          and is forgotten when you close it. Don't use it for anything important.
+          Addresses are provided by Mail.tm. Your login for this address stays
+          in this browser tab and is forgotten when you close it. Don't use it
+          for anything important.
         </p>
       </footer>
 
@@ -402,8 +450,8 @@ function Index() {
           <AlertDialogHeader>
             <AlertDialogTitle>Switch to a new address?</AlertDialogTitle>
             <AlertDialogDescription>
-              You'll lose access to {t.session?.address} and its emails in this browser. This can't
-              be undone.
+              You'll lose access to {t.session?.address} and its emails in this
+              browser. This can't be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -419,17 +467,17 @@ function Index() {
           <AlertDialogHeader>
             <AlertDialogTitle>Deactivate this address?</AlertDialogTitle>
             <AlertDialogDescription>
-              {t.session?.address} will be deleted and can no longer receive messages. This action
-              cannot be undone.
+              {t.session?.address} will be deleted and can no longer receive
+              messages. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Keep address</AlertDialogCancel>
             <AlertDialogAction
               onClick={async (event) => {
-                event.preventDefault();
-                const error = await t.deactivate();
-                if (!error) setDeactivateConfirm(false);
+                event.preventDefault()
+                const error = await t.deactivate()
+                if (!error) setDeactivateConfirm(false)
               }}
             >
               Deactivate address
@@ -438,5 +486,5 @@ function Index() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  );
+  )
 }
