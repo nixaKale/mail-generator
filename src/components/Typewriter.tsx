@@ -7,7 +7,6 @@ export const START_DELAY_MS = 2000;
 export const REPEAT_MS = 45000;
 const CHAR_MS = 95;
 
-// Full text is always laid out (invisible) so typing never shifts the page.
 export function TypewriterHeadline() {
   const [n, setN] = useState(TOTAL);
 
