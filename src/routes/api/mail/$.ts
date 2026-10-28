@@ -12,7 +12,8 @@ const RULES: Array<[string, RegExp]> = [
   ["PATCH", new RegExp(`^messages/${ID}$`)],
 ];
 
-async function proxy(request: Request, splat: string) {
+async function proxy(request: Request, rawSplat: string) {
+  const splat = rawSplat.replace(/^\/+/, "");
   const method = request.method;
   if (!RULES.some(([m, re]) => m === method && re.test(splat))) {
     return Response.json({ error: "Not allowed" }, { status: 404 });
@@ -44,10 +45,14 @@ async function proxy(request: Request, splat: string) {
 export const Route = createFileRoute("/api/mail/$")({
   server: {
     handlers: {
-      GET: ({ request, params }) => proxy(request, params._splat ?? ""),
-      POST: ({ request, params }) => proxy(request, params._splat ?? ""),
-      PATCH: ({ request, params }) => proxy(request, params._splat ?? ""),
-      DELETE: ({ request, params }) => proxy(request, params._splat ?? ""),
+      GET: ({ request, params }: { request: Request; params: { _splat?: string } }) =>
+        proxy(request, params._splat ?? ""),
+      POST: ({ request, params }: { request: Request; params: { _splat?: string } }) =>
+        proxy(request, params._splat ?? ""),
+      PATCH: ({ request, params }: { request: Request; params: { _splat?: string } }) =>
+        proxy(request, params._splat ?? ""),
+      DELETE: ({ request, params }: { request: Request; params: { _splat?: string } }) =>
+        proxy(request, params._splat ?? ""),
     },
   },
 });
