@@ -387,15 +387,15 @@ function Index() {
                       {t.selectedSummary && (
                         <div className="mt-2 space-y-0.5 text-sm text-muted-foreground">
                           <p>
-                            <span className="break-all text-foreground">
+                            <span className="wrap-break-word text-foreground">
                               {t.selectedSummary.from.name ||
                                 t.selectedSummary.from.address}
                             </span>{' '}
-                            <span className="break-all">
+                            <span className="wrap-break-word">
                               &lt;{t.selectedSummary.from.address}&gt;
                             </span>
                           </p>
-                          <p className="break-all">
+                          <p className="wrap-break-word">
                             To{' '}
                             {t.selectedSummary.to
                               .map((x) => x.address)

@@ -8,7 +8,7 @@ Use a temporary address when you want to receive a one-off message, such as a si
 
 ## Features
 
-- Generate a random temporary email address, or choose a username and an available Mail.tm domain.
+- Generate a random temporary email address, or choose a username and an available Mail.tm domain. Usernames must start with a letter; numbers can follow.
 - Copy the address and view incoming messages in the app.
 - Automatically check for new messages every 10 seconds, with a manual refresh option. Automatic checks pause while the browser tab is hidden.
 - View message sender, recipient, subject, date, and message content. Opening a message marks it as read.
@@ -57,6 +57,7 @@ The preview command serves the production build locally. For deployment, use a h
 | `npm run dev` | Start the local development server on port 3000. |
 | `npm run build` | Create a production build. |
 | `npm run preview` | Preview the production build locally. |
+| `npm test` | Run the Vitest test suite. |
 | `npm run lint` | Run ESLint. |
 | `npm run check` | Check formatting with Prettier. |
 | `npm run format` | Format files with Prettier and apply ESLint fixes. |

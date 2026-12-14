@@ -183,7 +183,7 @@ export function AddressCreator({
               </div>
               <p className="text-sm text-muted-foreground">
                 Preview:{' '}
-                <span className="break-all font-mono text-foreground">{preview}</span>
+                <span className="wrap-break-word font-mono text-foreground">{preview}</span>
               </p>
               {touched && vErr && (
                 <p className="text-sm text-destructive">{vErr}</p>

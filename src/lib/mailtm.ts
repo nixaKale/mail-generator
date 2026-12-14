@@ -97,8 +97,9 @@ export function validateUsername(raw: string): string | null {
   if (!v) return "Enter a username.";
   if (v.length < 3) return "Use at least 3 characters.";
   if (v.length > 64) return "Use 64 characters or fewer.";
-  if (!/^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$/i.test(v))
-    return "Use letters, numbers, dots, dashes or underscores, starting and ending with a letter or number.";
+  if (!/^[a-z]/i.test(v)) return "Username must start with a letter.";
+  if (!/^[a-z][a-z0-9._-]*[a-z0-9]$/i.test(v))
+    return "Use letters, numbers, dots, dashes or underscores, and end with a letter or number.";
   if (/[._-]{2}/.test(v)) return "Avoid two symbols in a row.";
   return null;
 }
@@ -119,16 +120,18 @@ export async function createSession(custom?: {
   username: string;
   domain: string;
 }): Promise<Session> {
+  if (custom) {
+    const err = validateUsername(custom.username);
+    if (err) throw new MailError(err, 400);
+  }
   const domains = await getDomains();
   if (!domains.length) throw new MailError("No email domains are available right now.", 503);
   let address: string;
   if (custom) {
-    const err = validateUsername(custom.username);
-    if (err) throw new MailError(err, 400);
     if (!domains.some((d) => d.domain === custom.domain)) throw new MailError(DOMAIN_GONE, 410);
     address = `${custom.username.trim().toLowerCase()}@${custom.domain}`;
   } else {
-    address = `${randomString(10)}@${domains[0]!.domain}`;
+    address = `${randomString(1, "abcdefghijklmnopqrstuvwxyz")}${randomString(9)}@${domains[0].domain}`;
   }
   const password = randomString(20, "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789");
   let acc: { id: string };
