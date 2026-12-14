@@ -135,7 +135,10 @@ export function AddressCreator({
                     maxLength={MAX_USERNAME_LENGTH}
                     autoComplete="off"
                     spellCheck={false}
-                    onChange={(e) => setUsername(e.target.value)}
+                    onChange={(e) => {
+                      setUsername(e.target.value)
+                      setTouched(true)
+                    }}
                     onBlur={() => setTouched(true)}
                     placeholder="your-name"
                     aria-invalid={showUsernameError && !!vErr}
