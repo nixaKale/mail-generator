@@ -8,7 +8,7 @@ Use a temporary address when you want to receive a one-off message, such as a si
 
 ## Features
 
-- Generate a random temporary email address, or choose a username and an available Mail.tm domain. Usernames must start with a letter; numbers can follow.
+- Generate a random temporary email address, or choose a username and an available Mail.tm domain. Custom usernames must start with a letter, may contain numbers afterward, and are limited to 32 characters.
 - Copy the address and view incoming messages in the app.
 - Automatically check for new messages every 10 seconds, with a manual refresh option. Automatic checks pause while the browser tab is hidden.
 - View message sender, recipient, subject, date, and message content. Opening a message marks it as read.

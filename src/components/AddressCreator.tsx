@@ -4,6 +4,7 @@ import { AlertCircle, Loader2, MailPlus, Shuffle, AtSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   getDomains,
+  MAX_USERNAME_LENGTH,
   validateEmailLength,
   validateUsername,
   DOMAIN_GONE,
@@ -131,7 +132,7 @@ export function AddressCreator({
                   <input
                     id="username"
                     value={username}
-                    maxLength={64}
+                    maxLength={MAX_USERNAME_LENGTH}
                     autoComplete="off"
                     spellCheck={false}
                     onChange={(e) => setUsername(e.target.value)}

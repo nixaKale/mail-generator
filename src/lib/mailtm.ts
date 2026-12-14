@@ -82,6 +82,7 @@ async function req<T>(path: string, init: RequestInit & { token?: string } = {})
 
 type Coll<T> = { "hydra:member": T[] } | T[];
 const members = <T>(c: Coll<T>) => (Array.isArray(c) ? c : c["hydra:member"]);
+export const MAX_USERNAME_LENGTH = 32;
 
 export function randomString(len: number, chars = "abcdefghijklmnopqrstuvwxyz0123456789") {
   const buf = crypto.getRandomValues(new Uint32Array(len));
@@ -97,7 +98,8 @@ export function validateUsername(raw: string): string | null {
   if (!v) return "Enter a username.";
   if (!/^[a-z]/i.test(v)) return "Username must start with a letter.";
   if (v.length < 3) return "Use at least 3 characters.";
-  if (v.length > 64) return "Use 64 characters or fewer.";
+  if (v.length > MAX_USERNAME_LENGTH)
+    return `Use ${MAX_USERNAME_LENGTH} characters or fewer.`;
   if (!/^[a-z][a-z0-9._-]*[a-z0-9]$/i.test(v))
     return "Use letters, numbers, dots, dashes or underscores, and end with a letter or number.";
   if (/[._-]{2}/.test(v)) return "Avoid two symbols in a row.";
@@ -106,7 +108,8 @@ export function validateUsername(raw: string): string | null {
 
 export function validateEmailLength(username: string, domain: string): string | null {
   const localPart = username.trim();
-  if (localPart.length > 64) return "Username cannot exceed 64 characters.";
+  if (localPart.length > MAX_USERNAME_LENGTH)
+    return `Username cannot exceed ${MAX_USERNAME_LENGTH} characters.`;
   if (domain && `${localPart}@${domain}`.length > 254) {
     return "This email address cannot exceed 254 characters.";
   }

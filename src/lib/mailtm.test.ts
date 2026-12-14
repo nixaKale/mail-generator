@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSession, validateUsername } from "./mailtm";
+import {
+  createSession,
+  MAX_USERNAME_LENGTH,
+  validateUsername,
+} from "./mailtm";
 
 const domain = {
   id: "domain-id",
@@ -33,6 +37,16 @@ describe("validateUsername", () => {
   it("allows a letter-led username containing numbers", () => {
     expect(validateUsername("example122")).toBeNull();
   });
+
+  it("allows usernames at the maximum supported length", () => {
+    expect(validateUsername(`a${"b".repeat(MAX_USERNAME_LENGTH - 1)}`)).toBeNull();
+  });
+
+  it("rejects usernames longer than the maximum supported length", () => {
+    expect(validateUsername(`a${"b".repeat(MAX_USERNAME_LENGTH)}`)).toBe(
+      `Use ${MAX_USERNAME_LENGTH} characters or fewer.`,
+    );
+  });
 });
 
 describe("createSession", () => {
@@ -42,6 +56,20 @@ describe("createSession", () => {
 
     await expect(
       createSession({ username: "233example", domain: domain.domain }),
+    ).rejects.toMatchObject({ status: 400 });
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects an oversized custom username before making a request", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      createSession({
+        username: `a${"b".repeat(MAX_USERNAME_LENGTH)}`,
+        domain: domain.domain,
+      }),
     ).rejects.toMatchObject({ status: 400 });
 
     expect(fetchMock).not.toHaveBeenCalled();
