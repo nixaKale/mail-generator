@@ -31,7 +31,7 @@ export function MessageBody({
 
   if (doc) {
     return (
-      <div className="flex h-full flex-col gap-2">
+      <div className="flex h-full min-w-0 flex-col gap-2">
         {hasRemote && !allowImages && (
           <div className="flex items-center justify-between rounded-lg border border-border bg-muted px-3 py-2 text-xs text-muted-foreground">
             Remote images are blocked to protect your privacy.
@@ -47,7 +47,7 @@ export function MessageBody({
           title="Email content"
           sandbox="allow-popups allow-popups-to-escape-sandbox"
           srcDoc={doc}
-          className="min-h-105 w-full flex-1 rounded-lg border border-border bg-mail-paper"
+          className="min-h-105 w-full min-w-0 flex-1 rounded-lg border border-border bg-mail-paper"
         />
       </div>
     );

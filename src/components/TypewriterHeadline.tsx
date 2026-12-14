@@ -41,7 +41,7 @@ export function TypewriterHeadline() {
   return (
     <h1
       aria-label={`${PLAIN} ${ACCENT}`}
-      className="relative mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl"
+      className="relative mt-5 font-display text-3xl font-bold leading-[1.05] tracking-tight text-foreground min-[375px]:text-4xl sm:text-6xl"
     >
       <span aria-hidden className="invisible">
         {PLAIN}

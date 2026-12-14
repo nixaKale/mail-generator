@@ -78,7 +78,7 @@ export function AddressCreator({
               setModeDirection(m === 'custom' ? 'forward' : 'backward')
               setMode(m)
             }}
-            className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === m ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+            className={`flex min-h-10 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${mode === m ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
           >
             {m === 'random' ? (
               <Shuffle className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function AddressCreator({
               </p>
               <Button
                 size="lg"
-                className="w-full sm:w-auto"
+                className="min-h-11 w-full sm:w-auto"
                 onClick={() => onCreate(undefined)}
                 disabled={busy}
               >
@@ -183,7 +183,7 @@ export function AddressCreator({
               </div>
               <p className="text-sm text-muted-foreground">
                 Preview:{' '}
-                <span className="font-mono text-foreground">{preview}</span>
+                <span className="break-all font-mono text-foreground">{preview}</span>
               </p>
               {touched && vErr && (
                 <p className="text-sm text-destructive">{vErr}</p>

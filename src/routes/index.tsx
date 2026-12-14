@@ -111,16 +111,26 @@ function Index() {
               <div className="font-display text-lg font-semibold leading-none">
                 TempInbox
               </div>
-              <div className="mt-1 text-xs text-muted-foreground">
+              <div className="mt-1 text-xs text-muted-foreground max-[359px]:hidden">
                 Disposable email, no sign-up
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div
+            role="status"
+            aria-label={t.session ? 'Inbox live' : 'No address yet'}
+            className="flex items-center gap-2 text-xs text-muted-foreground"
+          >
             <span
+              aria-hidden="true"
               className={`h-2 w-2 rounded-full ${t.session ? 'bg-success animate-pulse' : 'bg-muted-foreground/50'}`}
             />
-            {t.session ? 'Inbox live' : 'No address yet'}
+            <span className="max-[359px]:hidden">
+              {t.session ? 'Inbox live' : 'No address yet'}
+            </span>
+            <span aria-hidden="true" className="hidden max-[359px]:inline">
+              {t.session ? 'Live' : 'Idle'}
+            </span>
           </div>
         </div>
       </header>
@@ -239,9 +249,9 @@ function Index() {
 
         {/* Inbox + reader */}
         {t.session && (
-          <section className="grid gap-6 lg:grid-cols-[380px_1fr]">
+          <section className="grid min-w-0 gap-6 lg:grid-cols-[380px_1fr]">
             <div
-              className={`rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? 'hidden lg:block' : ''}`}
+              className={`min-w-0 rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? 'hidden lg:block' : ''}`}
             >
               <div className="flex items-center justify-between border-b border-border px-5 py-4">
                 <div className="flex items-center gap-2">
@@ -352,7 +362,7 @@ function Index() {
             </div>
 
             <div
-              className={`min-h-120 rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? '' : 'hidden lg:block'}`}
+              className={`min-h-120 min-w-0 rounded-2xl border border-border bg-card shadow-card ${t.selectedId ? '' : 'hidden lg:block'}`}
             >
               {!t.selectedId ? (
                 <div className="flex h-full min-h-120 flex-col items-center justify-center text-center text-muted-foreground">
@@ -360,7 +370,7 @@ function Index() {
                   <p>Select an email to read it</p>
                 </div>
               ) : (
-                <div className="flex h-full flex-col">
+                <div className="flex h-full min-w-0 flex-col">
                   <div className="flex items-start justify-between gap-3 border-b border-border px-5 py-4">
                     <div className="min-w-0">
                       <Button
@@ -377,13 +387,15 @@ function Index() {
                       {t.selectedSummary && (
                         <div className="mt-2 space-y-0.5 text-sm text-muted-foreground">
                           <p>
-                            <span className="text-foreground">
+                            <span className="break-all text-foreground">
                               {t.selectedSummary.from.name ||
                                 t.selectedSummary.from.address}
                             </span>{' '}
-                            &lt;{t.selectedSummary.from.address}&gt;
+                            <span className="break-all">
+                              &lt;{t.selectedSummary.from.address}&gt;
+                            </span>
                           </p>
-                          <p>
+                          <p className="break-all">
                             To{' '}
                             {t.selectedSummary.to
                               .map((x) => x.address)
@@ -403,7 +415,7 @@ function Index() {
                       <X />
                     </Button>
                   </div>
-                  <div className="flex-1 p-5">
+                  <div className="min-w-0 flex-1 p-5">
                     {t.msgLoading && !t.selected ? (
                       <div className="space-y-3">
                         {[90, 75, 85, 60].map((w) => (
