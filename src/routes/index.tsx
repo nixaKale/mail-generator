@@ -151,19 +151,19 @@ function Index() {
         {/* Address card */}
         <section className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-5 shadow-card sm:p-10">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Your temporary address
+            Your temporary email address
           </p>
           {t.restoring ? (
             <div className="mt-4 h-12 w-2/3 animate-pulse rounded-lg bg-muted" />
           ) : t.session ? (
             <>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-3 space-y-3">
                 <button
                   onClick={onCopy}
                   aria-label="Copy email address"
-                  className="group flex h-10 min-w-0 flex-1 items-center gap-3 rounded-xl border border-border bg-surface px-4 text-left transition hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group flex h-auto min-h-12 w-full min-w-0 items-center gap-3 rounded-xl border border-border bg-surface px-4 py-2 text-left transition hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="truncate font-mono text-lg text-foreground sm:text-2xl select-all">
+                  <span className="min-w-0 flex-1 wrap-break-word font-mono text-lg leading-relaxed text-foreground sm:text-2xl select-all">
                     {t.session.address}
                   </span>
                   {copied ? (
@@ -172,7 +172,7 @@ function Index() {
                     <Copy className="h-5 w-5 shrink-0 text-muted-foreground group-hover:text-primary" />
                   )}
                 </button>
-                <div className="flex flex-col gap-3 sm:shrink-0 sm:flex-row">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
                   <Button
                     size="lg"
                     className="w-full sm:w-auto"
