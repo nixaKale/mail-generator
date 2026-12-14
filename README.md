@@ -65,6 +65,8 @@ The preview command serves the production build locally. For deployment, use a h
 ## Project structure
 
 ```text
+public/
+  favicon.svg             Browser-tab icon
 src/
   components/
     AddressCreator.tsx    Random and custom address creation UI

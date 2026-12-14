@@ -38,7 +38,7 @@ import {
 export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
-      { title: 'TempInbox — Disposable email, instantly' },
+      { title: 'TempInbox' },
       {
         name: 'description',
         content:
@@ -46,7 +46,7 @@ export const Route = createFileRoute('/')({
       },
       {
         property: 'og:title',
-        content: 'TempInbox — Disposable email, instantly',
+        content: 'TempInbox',
       },
       {
         property: 'og:description',
@@ -101,9 +101,12 @@ function Index() {
       <header className="sticky top-0 z-20 border-b border-border/40 bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-primary-foreground shadow-glow">
-              <Mail className="h-5 w-5" />
-            </div>
+            <img
+              src="/favicon.svg?v=3"
+              alt=""
+              aria-hidden="true"
+              className="h-10 w-10 shrink-0"
+            />
             <div>
               <div className="font-display text-lg font-semibold leading-none">
                 TempInbox
