@@ -95,9 +95,9 @@ export const getDomains = async () =>
 export function validateUsername(raw: string): string | null {
   const v = raw.trim();
   if (!v) return "Enter a username.";
+  if (!/^[a-z]/i.test(v)) return "Username must start with a letter.";
   if (v.length < 3) return "Use at least 3 characters.";
   if (v.length > 64) return "Use 64 characters or fewer.";
-  if (!/^[a-z]/i.test(v)) return "Username must start with a letter.";
   if (!/^[a-z][a-z0-9._-]*[a-z0-9]$/i.test(v))
     return "Use letters, numbers, dots, dashes or underscores, and end with a letter or number.";
   if (/[._-]{2}/.test(v)) return "Avoid two symbols in a row.";

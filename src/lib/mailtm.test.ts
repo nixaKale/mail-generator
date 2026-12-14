@@ -19,6 +19,10 @@ afterEach(() => {
 });
 
 describe("validateUsername", () => {
+  it("reports the leading-character error for a single digit", () => {
+    expect(validateUsername("1")).toBe("Username must start with a letter.");
+  });
+
   it.each(["233", "123123", "1example", "-example", ".example", "_example"])(
     "rejects usernames beginning with a digit or symbol: %s",
     (username) => {

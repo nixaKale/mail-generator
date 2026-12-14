@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Loader2, MailPlus, Shuffle, AtSign } from 'lucide-react'
+import { AlertCircle, Loader2, MailPlus, Shuffle, AtSign } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   getDomains,
@@ -51,6 +51,8 @@ export function AddressCreator({
   }, [error])
 
   const vErr = validateUsername(username)
+  const showUsernameError =
+    touched || (!!username.trim() && !/^[a-z]/i.test(username.trim()))
   const lengthErr = validateEmailLength(username, domain)
   const preview = `${username.trim().toLowerCase() || 'username'}@${domain || 'domain'}`
 
@@ -135,7 +137,10 @@ export function AddressCreator({
                     onChange={(e) => setUsername(e.target.value)}
                     onBlur={() => setTouched(true)}
                     placeholder="your-name"
-                    aria-invalid={touched && !!vErr}
+                    aria-invalid={showUsernameError && !!vErr}
+                    aria-describedby={
+                      showUsernameError && vErr ? 'username-error' : undefined
+                    }
                     className="h-11 w-full rounded-lg border border-input bg-surface px-3 text-base font-mono text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-invalid:border-destructive sm:text-sm"
                   />
                   {lengthErr && (
@@ -185,8 +190,19 @@ export function AddressCreator({
                 Preview:{' '}
                 <span className="wrap-break-word font-mono text-foreground">{preview}</span>
               </p>
-              {touched && vErr && (
-                <p className="text-sm text-destructive">{vErr}</p>
+              {showUsernameError && vErr && (
+                <p
+                  id="username-error"
+                  className="flex items-start gap-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2.5 text-left text-sm text-destructive"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{vErr}</span>
+                </p>
               )}
               {domainErr && (
                 <p className="text-sm text-destructive">
